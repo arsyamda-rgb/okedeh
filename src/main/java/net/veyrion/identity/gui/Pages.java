@@ -189,7 +189,7 @@ public final class Pages {
     }
 
     public static final class EditDraft { String name, birth; Race race; final Citizen orig;
-        EditDraft(Citizen z) { orig = z; name = z.name(); birth = AgeCalc.format(z.birth()); race = z.race(); } }
+        public EditDraft(Citizen z) { orig = z; name = z.name(); birth = AgeCalc.format(z.birth()); race = z.race(); } }
     public Page editIdentity(GuiContext ctx, String idNumber, EditDraft d) {
         if (!staff(ctx)) return denied(ctx); Page p = new Page("edit_identity", 6);
         p.set(20, new Btn("btn_name", h("Nama Karakter"), lore(M + "Nilai: " + T + d.name, "", G + "Klik untuk mengubah"), c -> c.prompt("Nama Karakter", d.name, t -> { Result<String> r = svc.checkName(t, null, idNumber);
