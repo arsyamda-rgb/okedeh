@@ -95,7 +95,7 @@ class GuiTest {
     }
 
     // ---------- visual-system consistency ----------
-    static Set<String> textures() throws Exception { Path base = Path.of("src/main/resources/itemsadder/contents/veyrion/resourcepack/assets/veyrion/textures"); try (var st = Files.list(base)) { Set<String> s = new HashSet<>(); st.forEach(p -> s.add(p.getFileName().toString().replace(".png", ""))); return s; } }
+    static Set<String> textures() throws Exception { Path base = Path.of("src/main/resources/itemsadder/contents/veyrion_gui/resourcepack/assets/veyrion/textures"); try (var st = Files.list(base)) { Set<String> s = new HashSet<>(); st.forEach(p -> s.add(p.getFileName().toString().replace(".png", ""))); return s; } }
     @Test void everyPageUsesRepaintedFrameWithMatchingRowsAndKnownIcons() throws Exception {
         Glyphs g = new Glyphs(false); Set<String> tex = textures();
         UUID u = UUID.randomUUID(); svc.startRegistration(staff, u, "P"); svc.approve(staff, svc.submitApplication(u, "Dara Moonfall", "04-04-2004", Race.ELF).value().id());
@@ -113,7 +113,7 @@ class GuiTest {
         for (String k : new String[]{"main_admin", "citizen_menu", "register_form", "race_select", "applications", "application_detail", "residents", "citizen_detail", "edit_identity", "revoke", "name_requests", "name_request_detail", "history", "appeals", "appeal_detail", "audit", "confirm", "move_uuid"}) assertTrue(g.has(k) && tex.contains("frame_" + k), k);
     }
     @Test void itemsAdderConfigsDeclareEveryAssetOnce() throws Exception {
-        String items = Files.readString(Path.of("src/main/resources/itemsadder/contents/veyrion/configs/items.yml")), gl = Files.readString(Path.of("src/main/resources/itemsadder/contents/veyrion/configs/glyphs.yml"));
+        String items = Files.readString(Path.of("src/main/resources/itemsadder/contents/veyrion_gui/configs/items.yml")), gl = Files.readString(Path.of("src/main/resources/itemsadder/contents/veyrion_gui/configs/glyphs.yml"));
         for (String t : textures()) { if (t.startsWith("frame_") || t.startsWith("ktp_")) assertTrue(gl.contains("  " + t + ":"), "glyph config missing " + t); else assertTrue(items.contains("  " + t + ":"), "item config missing " + t); }
         Set<Character> syms = new HashSet<>(); for (String l : Files.readAllLines(Path.of("src/main/resources/glyphs.properties"), StandardCharsets.UTF_8)) if (l.contains("=")) assertTrue(syms.add(l.split("=")[1].charAt(0)), "duplicate glyph symbol");
     }
